@@ -61,6 +61,18 @@ The adapter first tries to resolve upload slots from nearby direction labels; if
 
 If Tripo changes its DOM and the adapter cannot safely resolve the upload targets, the panel shows an error and the content script returns a diagnostic instead of silently filling uncertain inputs.
 
+## Bookmarklet version (no extension install)
+
+For machines where custom Edge extensions are blocked. Lives in `bookmarklet/`.
+
+1. Open `bookmarklet/install.html` in Edge, show the favorites bar (`Ctrl+Shift+B`), and drag the **Tripo 四视图** button onto it. If dragging fails, copy the code from the textarea on that page into a new favorite's URL field.
+2. Open Tripo, switch to **Multiview**, click the favorite to toggle the floating panel.
+3. `Ctrl+V` to paste (fills FRONT → LEFT → RIGHT → BACK), drag cards to swap, click a card to target the next paste, then **填入 Tripo**.
+
+Differences from the extension: a single set only, and images live in the current tab (lost on page reload). The Tripo page adapter is ported from `content-tripo.js` v0.3.3 (sparse 3-view, auto-clear before fill, 清空 Tripo).
+
+After editing `bookmarklet/tripo-multiview.js`, run `node bookmarklet/build.js` to regenerate `install.html`.
+
 ## Developer mode + CRX packaging
 
 Run `pack-extension.cmd` on Windows to build a CRX with the local Edge executable.
