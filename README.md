@@ -8,7 +8,7 @@ A standalone Edge extension for clipboard-first Tripo3D Multiview uploads.
 
 ### Current development version
 
-- `v0.3.3` on `main`
+- `v0.3.4` on `main`
 - `main` is the sole development baseline for this tool; future changes should continue directly from `main` unless explicitly requested otherwise.
 - Based directly on the existing `v0.3.2` sparse 3-view implementation.
 - Keeps sparse 3-view sets: any one of `FRONT / LEFT / RIGHT / BACK` may be empty.
@@ -17,6 +17,7 @@ A standalone Edge extension for clipboard-first Tripo3D Multiview uploads.
 - Empty directions are skipped without shifting later views into the wrong slot.
 - Adds **清空 Tripo** to remove the current Tripo Multiview images without deleting images stored in the extension.
 - Adds **Fill 前清空**, enabled by default. When enabled, `Fill Tripo` first clears the existing Tripo Multiview state, then fills the current 3-view or 4-view set.
+- **字体** switches the floating panel to an installed font. Leave the input empty to follow the system default.
 
 ### Current workflow
 
@@ -47,7 +48,7 @@ The four current views occupy most of the panel as a 2 × 2 grid. `ALL SETS` is 
 ### Storage
 
 - Images are stored in the extension's own IndexedDB.
-- Set order/state and the auto-clear preference are stored in the extension's own `storage.local`.
+- Set order/state, the auto-clear preference, and the font choice are stored in the extension's own `storage.local`.
 - Sparse slots are preserved, so moving an image to `BACK` does not collapse the set back into sequential order.
 - It does not depend on Reference Hub, Reference Image Downloader, Native Messaging, a local server, or Tripo API keys.
 

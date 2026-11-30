@@ -5,7 +5,7 @@ const DB_VERSION = 1;
 const STORE_IMAGES = 'images';
 const STORAGE_KEY = 'tmpPopupState';
 const SETTINGS_KEY = 'tmpSettings';
-const DEFAULT_SETTINGS = { autoClearBeforeFill: true };
+const DEFAULT_SETTINGS = { autoClearBeforeFill: true, interfaceFont: '' };
 // Tripo's current Multiview order is FRONT / LEFT / RIGHT / BACK.
 const DIRECTIONS = ['FRONT', 'LEFT', 'RIGHT', 'BACK'];
 const MIN_SEND_VIEWS = 3;
@@ -31,6 +31,9 @@ const els = {
   tripoStatus: document.getElementById('tripo-status'),
   clearCurrent: document.getElementById('delete-current'),
   clearAll: document.getElementById('clear-all'),
+  fontMenu: document.getElementById('font-menu'),
+  fontForm: document.getElementById('font-form'),
+  fontInput: document.getElementById('interface-font'),
   toast: document.getElementById('toast')
 };
 
@@ -56,6 +59,21 @@ function bindEvents() {
   });
   els.clearCurrent.addEventListener('click', deleteCurrentSet);
   els.clearAll.addEventListener('click', clearAll);
+  els.fontForm.addEventListener('submit', saveInterfaceFont);
+}
+
+function applyInterfaceFont() {
+  const family = settings.interfaceFont;
+  els.fontInput.value = family;
+  document.documentElement.style.setProperty('--interface-font', family ? JSON.stringify(family) : 'system-ui');
+}
+
+async function saveInterfaceFont(event) {
+  event.preventDefault();
+  settings.interfaceFont = els.fontInput.value.trim();
+  applyInterfaceFont();
+  els.fontMenu.open = false;
+  await saveSettings();
 }
 
 async function handlePaste(event) {
@@ -506,6 +524,7 @@ async function loadSettings() {
   const stored = await ext.storage.local.get(SETTINGS_KEY);
   settings = { ...DEFAULT_SETTINGS, ...(stored[SETTINGS_KEY] || {}) };
   els.autoClearTripo.checked = settings.autoClearBeforeFill !== false;
+  applyInterfaceFont();
 }
 
 async function saveSettings() {

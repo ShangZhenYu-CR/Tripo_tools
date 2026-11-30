@@ -15,6 +15,18 @@
       </div>
       <div class="topbar-actions">
         <span id="tripo-status" class="chip chip-warning">TRIPO ?</span>
+        <details id="font-menu" class="font-menu">
+          <summary class="utility-btn">字体</summary>
+          <form id="font-form" class="font-form">
+            <label for="interface-font">界面字体</label>
+            <input id="interface-font" type="text" list="font-choices" placeholder="系统默认" autocomplete="off" title="输入本机已安装的字体名称，留空使用系统字体" />
+            <datalist id="font-choices">
+              <option value="Vellum Serif"></option>
+              <option value="Vellum Serif Mono"></option>
+            </datalist>
+            <button class="utility-btn" type="submit">应用</button>
+          </form>
+        </details>
         <button id="close-panel" class="close-panel-btn" title="关闭浮窗" aria-label="关闭浮窗">×</button>
       </div>
     </header>

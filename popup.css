@@ -23,7 +23,7 @@ html, body {
   overflow: hidden;
   background: transparent;
   color: var(--text);
-  font-family: Inter, "Segoe UI", sans-serif;
+  font-family: var(--interface-font, system-ui), system-ui;
 }
 button { font: inherit; }
 
@@ -54,6 +54,30 @@ button { font: inherit; }
 .title { font-size: 14px; line-height: 18px; font-weight: 650; }
 .subtitle { margin-top: 2px; font-size: 10px; line-height: 13px; color: var(--muted); }
 .topbar-actions { display: flex; align-items: center; gap: 8px; }
+.font-menu { position: relative; }
+.font-menu summary { list-style: none; }
+.font-form {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 2;
+  display: grid;
+  gap: 8px;
+  width: 232px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-panel);
+}
+.font-form input {
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-raised);
+  color: var(--text);
+  font: inherit;
+}
 .close-panel-btn {
   width: 28px;
   height: 28px;
